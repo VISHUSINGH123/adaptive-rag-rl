@@ -1,0 +1,3 @@
+# Horizon sweep over max_steps
+sweep:
+  max_steps_values: [2, 3, 5, 7]

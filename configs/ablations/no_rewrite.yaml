@@ -1,0 +1,3 @@
+# Ablation: disable REWRITE_QUERY action
+env:
+  ablate_rewrite: true

@@ -1,0 +1,57 @@
+project:
+  name: adaptive-rag-rl-dev50
+  seed: 42
+  output_dir: artifacts/dev_50
+  cache_path: cache/rag_cache_dev50.sqlite
+
+data:
+  dataset_name: hotpotqa/hotpot_qa
+  dataset_config: distractor
+  train_size: 50
+  val_size: 20
+  test_size: 50
+  data_dir: data_cache/dev_50
+
+retriever:
+  mode: hybrid
+  dense_model: sentence-transformers/all-MiniLM-L6-v2
+  reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  batch_size: 32
+  index_dir: data_cache/dev_50/indices
+
+generator:
+  model_name: Qwen/Qwen2.5-0.5B-Instruct
+  device: auto
+  dtype: auto
+  max_new_tokens_answer: 24
+  max_new_tokens_rewrite: 28
+  max_context_chunks: 10
+  use_api_judge: false
+  api_judge_model: gpt-4o-mini
+
+env:
+  max_steps: 5
+  max_chunks: 20
+  reward_metric: f1
+  lambda_cost: 0.015
+  chunk_cost: 0.20
+  rewrite_cost: 1.50
+  rerank_cost: 0.50
+  compute_initial_draft: true
+  ablate_confidence: false
+  ablate_rewrite: false
+
+agent:
+  algorithm: maskable_ppo
+  total_timesteps: 1024
+  learning_rate: 0.0003
+  n_steps: 128
+  batch_size: 32
+  n_epochs: 8
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.02
+  vf_coef: 0.5
+  hidden_dims: [128, 64]
+  eval_freq: 512

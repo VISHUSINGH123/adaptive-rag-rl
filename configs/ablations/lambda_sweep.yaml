@@ -1,0 +1,3 @@
+# Pareto sweep over cost penalty lambda
+sweep:
+  lambda_values: [0.0, 0.005, 0.015, 0.03, 0.06]

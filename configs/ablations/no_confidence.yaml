@@ -1,0 +1,3 @@
+# Ablation: zero out generator log-prob confidence features from observation space
+env:
+  ablate_confidence: true
